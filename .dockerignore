@@ -1,0 +1,9 @@
+# Só o necessário para as imagens: pyproject.toml, uv.lock e src/
+*
+!pyproject.toml
+!uv.lock
+!src
+src/tests
+**/__pycache__
+**/*.py[oc]
+**/database.db
