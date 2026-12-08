@@ -25,6 +25,7 @@ testpaths = ["src/tests"]
 
 [dependency-groups]
 dev = [
+    "bpython>=0.26",
     "pytest-cov>=7.1.0",
 ]
 

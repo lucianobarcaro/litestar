@@ -5,6 +5,6 @@ def soma(a, b):
     return a + b
 
 
-def soma_lenta(a, b):
-    time.sleep(5)
+def soma_lenta(a, b, atraso=5):
+    time.sleep(atraso)
     return a + b
