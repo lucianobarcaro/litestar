@@ -12,6 +12,7 @@ dependencies = [
     "mysql-connector-python>=26.10.0",
     "pydantic>=2.14.2",
     "rq>=3.0.1",
+    "rq-dashboard>=0.9.1",
     "sqlmodel>=0.0.48",
     "uvicorn>=0.54.0",
 ]
