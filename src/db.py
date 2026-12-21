@@ -4,7 +4,7 @@ Tudo relacionado ao banco
 from sqlmodel import SQLModel, create_engine, Session
 import pickle
 import uuid
-from sqlalchemy import JSON, Engine, UUID, String, Integer, TIMESTAMP
+from sqlalchemy import JSON, Engine, UUID, String, Integer
 from sqlalchemy.ext.mutable import Mutable
 from sqlalchemy.orm import declared_attr
 from sqlalchemy.sql import func
@@ -37,7 +37,7 @@ def get_shared_engine() -> Engine:
     global _engine
     if _engine is None:
         _engine = get_engine()
-    return _engine
+    return _engine  # noqa
 
 
 def dispose_engine() -> None:
@@ -53,7 +53,7 @@ def get_db_session() -> Session:
 
     # Criação de atalhos úteis
     session.cursor = lambda *args, **kwargs: session.connection().connection.cursor(*args, **kwargs)  # noqa
-    session.db_name = lambda: session.connection().connection.driver_connection.database
+    session.db_name = lambda: session.connection().connection.driver_connection.database  # noqa
 
     return session
 
@@ -119,7 +119,6 @@ class PickleField(UserDefinedType):
 # Atalhos úteis - definição especial de campos --------------------------------
 # noinspection PyPep8Naming
 def FIntPK(**kwargs):
-    # noinspection PyTypeChecker
     return Field(
         primary_key=True,
         default=None,
@@ -130,7 +129,6 @@ def FIntPK(**kwargs):
 
 # noinspection PyPep8Naming
 def FJson(default_factory=lambda: {}, **kwargs):
-    # noinspection PyTypeChecker
     return Field(
         default_factory=default_factory,
         sa_type=MutableDict.as_mutable(JSON()),
@@ -140,7 +138,6 @@ def FJson(default_factory=lambda: {}, **kwargs):
 
 # noinspection PyPep8Naming
 def FKUuid4(**kwargs):
-    # noinspection PyTypeChecker
     return Field(
         sa_type=UUID(),
         sa_column_kwargs={"server_default": func.uuid_v4(), "index": True},
@@ -151,7 +148,6 @@ def FKUuid4(**kwargs):
 
 # noinspection PyPep8Naming
 def FPKUuid7(**kwargs):
-    # noinspection PyTypeChecker
     return Field(
         sa_type=UUID(),
         sa_column_kwargs={"server_default": func.uuid_v7()},
@@ -163,7 +159,6 @@ def FPKUuid7(**kwargs):
 
 # noinspection PyPep8Naming
 def FKUuid7(**kwargs):
-    # noinspection PyTypeChecker
     return Field(
         sa_type=UUID(),
         sa_column_kwargs={
@@ -177,15 +172,4 @@ def FKUuid7(**kwargs):
 
 # noinspection PyPep8Naming
 def FChar(sz:int, **kwargs):
-    # noinspection PyTypeChecker
     return Field(sa_type=String(sz), **kwargs)
-
-
-# noinspection PyPep8Naming
-def FTimestampHR(fsp:int=6, **kwargs):
-    # noinspection PyTypeChecker
-    return Field(
-        sa_type=TIMESTAMP(fsp=fsp),
-        sa_column_kwargs={"server_default": func.current_timestamp(6)},
-        **kwargs
-    )
