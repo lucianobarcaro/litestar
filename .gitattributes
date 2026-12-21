@@ -1,0 +1,20 @@
+# Normaliza fim de linha para LF no repositório e na cópia de trabalho,
+# independentemente de core.autocrlf / SO do desenvolvedor.
+* text=auto eol=lf
+
+# Arquivos que devem permanecer com CRLF (scripts do Windows)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binários
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.pyc binary
